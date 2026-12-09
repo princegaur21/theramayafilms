@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Date — The Ramaya Films</title>
+  <link rel="icon" type="image/png" href="assets/images/ramaya-emblem.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind & Custom Styles -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500 navbar-scrolled">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+      <a href="index.html#home" class="flex items-center gap-3 group shrink-0">
+        <img
+          src="assets/images/ramaya-emblem.png"
+          alt="The Ramaya Films Logo"
+          class="h-11 md:h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)] transition-transform duration-300 group-hover:scale-105"
+        />
+        <div class="flex flex-col">
+          <span class="font-display text-[8px] md:text-[9px] tracking-[0.55em] text-goldLight/90 uppercase leading-none mb-1">THE</span>
+          <span class="font-display text-lg md:text-2xl tracking-[0.22em] font-bold gold-gradient-text leading-none">RAMAYA</span>
+          <span class="font-sans text-[9px] md:text-[10px] tracking-[0.45em] text-ivory/90 mt-1">FILMS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center md:gap-4 lg:gap-9 text-[11px] lg:text-xs uppercase tracking-[0.18em] lg:tracking-[0.25em] font-medium">
+        <a href="index.html#home" class="nav-keyword text-ivory">Home</a>
+        <a href="index.html#stories" class="nav-keyword text-ivory">Stories</a>
+        <a href="index.html#films" class="nav-keyword text-ivory">Films</a>
+        <a href="index.html#faq" class="nav-keyword text-ivory">FAQ</a>
+        <a href="about.html" class="nav-keyword text-ivory whitespace-nowrap">About Us</a>
+        <a href="contact.html" class="btn-gold-sheen px-4 lg:px-5 py-2.5 border border-gold bg-gold text-obsidian font-semibold whitespace-nowrap">Book Date</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        class="md:hidden text-ivory hover:text-gold focus:outline-none"
+        aria-label="Toggle Navigation"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobileMenu" aria-label="Mobile Navigation" class="hidden md:hidden bg-obsidian/95 backdrop-blur-md border-b border-gold/20 px-6 py-6 flex flex-col items-start space-y-4 text-xs uppercase tracking-[0.25em]">
+      <a href="index.html#home" class="nav-keyword py-1 text-ivory">Home</a>
+      <a href="index.html#stories" class="nav-keyword py-1 text-ivory">Stories</a>
+      <a href="index.html#films" class="nav-keyword py-1 text-ivory">Films</a>
+      <a href="index.html#faq" class="nav-keyword py-1 text-ivory">FAQ</a>
+      <a href="about.html" class="nav-keyword py-1 text-ivory">About Us</a>
+      <a href="contact.html" class="btn-gold-sheen inline-block mt-2 px-5 py-2.5 border border-gold bg-gold text-obsidian font-semibold">Book Date</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 pt-28 md:pt-36">
+    <!-- Booking & Enquiry Section -->
+    <section id="enquire" class="py-12 md:py-20 bg-obsidian">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="bg-charcoal p-8 md:p-12 border gold-border shadow-2xl">
+          <p class="text-xs uppercase tracking-[0.3em] text-gold mb-2">Reserve Your Dates</p>
+          <h1 class="font-serif text-3xl md:text-4xl text-ivory mb-6">Begin Your Story <span class="italic text-goldLight">With Us</span></h1>
+          <form id="inquiryForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="fullName" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Name</label>
+                <input id="fullName" name="fullName" type="text" required placeholder="Enter your name" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none" />
+              </div>
+              <div>
+                <label for="phone" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Phone / WhatsApp</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="10"
+                  pattern="[0-9]{10}"
+                  title="Please enter a 10-digit phone number"
+                  required
+                  placeholder="Enter phone number"
+                  class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="relative">
+                <label for="eventDate" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Event Date</label>
+                <div class="relative">
+                  <input
+                    id="eventDate"
+                    name="eventDate"
+                    type="text"
+                    required
+                    autocomplete="off"
+                    placeholder="DD / MM / YYYY"
+                    class="w-full bg-obsidian border border-white/15 pl-4 pr-11 py-3 text-sm text-ivory focus:border-gold focus:outline-none"
+                  />
+                  <button
+                    id="eventDateBtn"
+                    type="button"
+                    aria-label="Open calendar"
+                    aria-expanded="false"
+                    aria-controls="eventDatePicker"
+                    class="absolute inset-y-0 right-0 px-3 flex items-center text-gold/80 hover:text-goldLight focus:outline-none"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </button>
+                </div>
+                <div
+                  id="eventDatePicker"
+                  role="dialog"
+                  aria-label="Choose event date"
+                  class="hidden absolute z-40 left-0 right-0 sm:w-80 mt-1 bg-obsidian border border-gold/40 p-4 shadow-2xl"
+                ></div>
+              </div>
+              <div class="relative">
+                <label for="location" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Location / Venue</label>
+                <input
+                  id="location"
+                  name="location"
+                  type="text"
+                  required
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="locationSuggestions"
+                  aria-expanded="false"
+                  placeholder="Start typing city or venue..."
+                  class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"
+                />
+                <ul
+                  id="locationSuggestions"
+                  role="listbox"
+                  aria-label="Location suggestions"
+                  class="hidden absolute z-40 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-obsidian border border-gold/40 shadow-2xl divide-y divide-white/5"
+                ></ul>
+              </div>
+            </div>
+            <div>
+              <label for="details" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Tell Us About Your Celebration</label>
+              <textarea id="details" name="details" rows="4" placeholder="Share your wedding events, rituals, or vision..." class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="btn-gold-sheen w-full py-4 bg-gold text-obsidian text-xs uppercase tracking-[0.25em] font-semibold hover:bg-goldLight">
+              Send Inquiry
+            </button>
+            <p id="formSuccess" class="hidden text-center text-xs text-goldLight tracking-wider pt-2" role="status">
+              Thank you! Our creative director will connect with you within 24 hours.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black py-16 border-t border-gold/20 text-center">
+    <div class="max-w-4xl mx-auto px-6 flex flex-col items-center">
+      <div class="flex flex-col items-center">
+        <img
+          src="assets/images/ramaya-emblem.png"
+          alt="The Ramaya Films Emblem"
+          class="w-36 md:w-44 h-auto object-contain drop-shadow-[0_4px_18px_rgba(212,175,55,0.25)]"
+        />
+        <span class="font-display text-xs md:text-sm tracking-[0.65em] gold-gradient-text uppercase mt-3 mb-1.5 pl-[0.65em]">THE</span>
+        <img
+          src="assets/images/ramaya-wordmark.png"
+          alt="The Ramaya Films — Wedding Photography &amp; Cinematography"
+          class="w-64 md:w-80 h-auto object-contain drop-shadow-[0_4px_18px_rgba(212,175,55,0.22)]"
+        />
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 md:gap-8 mt-8 text-xs uppercase tracking-[0.2em] text-ivory/60">
+        <a href="index.html#home" class="nav-keyword">Home</a>
+        <a href="index.html#stories" class="nav-keyword">Stories</a>
+        <a href="index.html#films" class="nav-keyword">Films</a>
+        <a href="index.html#faq" class="nav-keyword">FAQ</a>
+        <a href="about.html" class="nav-keyword">About Us</a>
+        <a href="contact.html" class="nav-keyword active">Book Date</a>
+      </div>
+      <p class="mt-8 text-[11px] text-ivory/40 tracking-wider">&copy; 2026 The Ramaya Films. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

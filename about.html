@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — The Ramaya Films</title>
+  <link rel="icon" type="image/png" href="assets/images/ramaya-emblem.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind & Custom Styles -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500 navbar-scrolled">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+      <a href="index.html#home" class="flex items-center gap-3 group shrink-0">
+        <img
+          src="assets/images/ramaya-emblem.png"
+          alt="The Ramaya Films Logo"
+          class="h-11 md:h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)] transition-transform duration-300 group-hover:scale-105"
+        />
+        <div class="flex flex-col">
+          <span class="font-display text-[8px] md:text-[9px] tracking-[0.55em] text-goldLight/90 uppercase leading-none mb-1">THE</span>
+          <span class="font-display text-lg md:text-2xl tracking-[0.22em] font-bold gold-gradient-text leading-none">RAMAYA</span>
+          <span class="font-sans text-[9px] md:text-[10px] tracking-[0.45em] text-ivory/90 mt-1">FILMS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center md:gap-4 lg:gap-9 text-[11px] lg:text-xs uppercase tracking-[0.18em] lg:tracking-[0.25em] font-medium">
+        <a href="index.html#home" class="nav-keyword text-ivory">Home</a>
+        <a href="index.html#stories" class="nav-keyword text-ivory">Stories</a>
+        <a href="index.html#films" class="nav-keyword text-ivory">Films</a>
+        <a href="index.html#faq" class="nav-keyword text-ivory">FAQ</a>
+        <a href="about.html" class="nav-keyword active text-ivory whitespace-nowrap">About Us</a>
+        <a href="contact.html" class="btn-gold-sheen px-4 lg:px-5 py-2.5 border border-gold/60 text-gold hover:bg-gold hover:text-obsidian whitespace-nowrap">Book Date</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        class="md:hidden text-ivory hover:text-gold focus:outline-none"
+        aria-label="Toggle Navigation"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobileMenu" aria-label="Mobile Navigation" class="hidden md:hidden bg-obsidian/95 backdrop-blur-md border-b border-gold/20 px-6 py-6 flex flex-col items-start space-y-4 text-xs uppercase tracking-[0.25em]">
+      <a href="index.html#home" class="nav-keyword py-1 text-ivory">Home</a>
+      <a href="index.html#stories" class="nav-keyword py-1 text-ivory">Stories</a>
+      <a href="index.html#films" class="nav-keyword py-1 text-ivory">Films</a>
+      <a href="index.html#faq" class="nav-keyword py-1 text-ivory">FAQ</a>
+      <a href="about.html" class="nav-keyword active py-1 text-ivory">About Us</a>
+      <a href="contact.html" class="btn-gold-sheen inline-block mt-2 px-5 py-2.5 border border-gold text-gold">Book Date</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 pt-28 md:pt-36">
+    <!-- About Us Section -->
+    <section id="about" class="py-12 md:py-20 bg-obsidian">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-5">
+            <div class="bg-charcoal p-4 border gold-border shadow-2xl">
+              <div class="aspect-[4/5] overflow-hidden">
+                <img
+                  src="assets/images/ankush-kamboj.jpg"
+                  alt="Ankush Kamboj — The Ramaya Films"
+                  class="w-full h-full object-cover object-[center_40%]"
+                />
+              </div>
+              <div class="pt-4 pb-2 px-2 flex items-center justify-between gap-4 border-t border-white/10 mt-4">
+                <div>
+                  <p class="font-serif text-xl text-ivory">Ankush Kamboj</p>
+                  <p class="text-[10px] uppercase tracking-[0.25em] text-gold mt-0.5">Cinematographer &amp; Photographer</p>
+                </div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-ivory/60">8+ Years</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex items-center gap-3">
+              <span class="h-[1px] w-10 bg-gold"></span>
+              <h1 class="text-xs uppercase tracking-[0.35em] text-gold font-medium">About Us</h1>
+            </div>
+            <p class="text-sm md:text-base text-ivory/85 font-light leading-relaxed">
+              Hi, I&rsquo;m <strong class="text-ivory font-medium">Ankush Kamboj</strong>&mdash;a cinematic videographer and photographer with over 8 years of experience capturing love, emotion, and real human stories through my lens.
+            </p>
+            <p class="text-sm md:text-base text-ivory/75 font-light leading-relaxed">
+              Over the past eight years, I&rsquo;ve had the privilege of documenting 300+ weddings, 500+ pre-wedding shoots, and 200+ maternity sessions. For me, every frame is more than just a picture or a video clip&mdash;it&rsquo;s the quiet glance before the vows, the unscripted laughter during a pre-wedding walk, and the pure anticipation of welcoming a new life.
+            </p>
+            <p class="text-sm md:text-base text-ivory/75 font-light leading-relaxed">
+              From the royal backdrops of Delhi and the coastal charm of Mumbai to the serene mountains of Rishikesh, Manali, and Jammu, and the lush landscapes of Kerala, my work has taken me across India to tell stories wherever love leads. Whether it&rsquo;s an intimate celebration or a grand destination wedding, my goal remains the same: to craft authentic, soulful visuals you will relive for generations.
+            </p>
+
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
+              <div>
+                <span class="font-serif text-3xl md:text-4xl gold-gradient-text font-semibold">300+</span>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-ivory/60 mt-1">Weddings</p>
+              </div>
+              <div>
+                <span class="font-serif text-3xl md:text-4xl gold-gradient-text font-semibold">500+</span>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-ivory/60 mt-1">Pre-Weddings</p>
+              </div>
+              <div>
+                <span class="font-serif text-3xl md:text-4xl gold-gradient-text font-semibold">200+</span>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-ivory/60 mt-1">Maternity Shoots</p>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <a
+                href="contact.html"
+                class="btn-gold-sheen px-8 py-4 bg-gold text-obsidian text-xs uppercase tracking-[0.25em] font-semibold hover:bg-goldLight inline-flex items-center gap-3 shadow-lg shadow-gold/20"
+              >
+                Get in Touch
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black py-16 border-t border-gold/20 text-center">
+    <div class="max-w-4xl mx-auto px-6 flex flex-col items-center">
+      <div class="flex flex-col items-center">
+        <img
+          src="assets/images/ramaya-emblem.png"
+          alt="The Ramaya Films Emblem"
+          class="w-36 md:w-44 h-auto object-contain drop-shadow-[0_4px_18px_rgba(212,175,55,0.25)]"
+        />
+        <span class="font-display text-xs md:text-sm tracking-[0.65em] gold-gradient-text uppercase mt-3 mb-1.5 pl-[0.65em]">THE</span>
+        <img
+          src="assets/images/ramaya-wordmark.png"
+          alt="The Ramaya Films — Wedding Photography &amp; Cinematography"
+          class="w-64 md:w-80 h-auto object-contain drop-shadow-[0_4px_18px_rgba(212,175,55,0.22)]"
+        />
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 md:gap-8 mt-8 text-xs uppercase tracking-[0.2em] text-ivory/60">
+        <a href="index.html#home" class="nav-keyword">Home</a>
+        <a href="index.html#stories" class="nav-keyword">Stories</a>
+        <a href="index.html#films" class="nav-keyword">Films</a>
+        <a href="index.html#faq" class="nav-keyword">FAQ</a>
+        <a href="about.html" class="nav-keyword active">About Us</a>
+        <a href="contact.html" class="nav-keyword">Book Date</a>
+      </div>
+      <p class="mt-8 text-[11px] text-ivory/40 tracking-wider">&copy; 2026 The Ramaya Films. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

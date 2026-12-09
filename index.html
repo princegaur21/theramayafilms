@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ramaya Films — Wedding Photography &amp; Cinematography</title>
+  <link rel="icon" type="image/png" href="assets/images/ramaya-emblem.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind & Custom Styles -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/85 via-black/50 to-transparent">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <img
+          src="assets/images/ramaya-emblem.png"
+          alt="The Ramaya Films Logo"
+          class="h-11 md:h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)] transition-transform duration-300 group-hover:scale-105"
+        />
+        <div class="flex flex-col">
+          <span class="font-display text-[8px] md:text-[9px] tracking-[0.55em] text-goldLight/90 uppercase leading-none mb-1">THE</span>
+          <span class="font-display text-lg md:text-2xl tracking-[0.22em] font-bold gold-gradient-text leading-none">RAMAYA</span>
+          <span class="font-sans text-[9px] md:text-[10px] tracking-[0.45em] text-ivory/90 mt-1">FILMS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center md:gap-4 lg:gap-9 text-[11px] lg:text-xs uppercase tracking-[0.18em] lg:tracking-[0.25em] font-medium">
+        <a href="#home" class="nav-keyword active text-ivory">Home</a>
+        <a href="#stories" class="nav-keyword text-ivory">Stories</a>
+        <a href="#films" class="nav-keyword text-ivory">Films</a>
+        <a href="#faq" class="nav-keyword text-ivory">FAQ</a>
+        <a href="about.html" class="nav-keyword text-ivory whitespace-nowrap">About Us</a>
+        <a href="contact.html" class="btn-gold-sheen px-4 lg:px-5 py-2.5 border border-gold/60 text-gold hover:bg-gold hover:text-obsidian whitespace-nowrap">Book Date</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        class="md:hidden text-ivory hover:text-gold focus:outline-none"
+        aria-label="Toggle Navigation"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobileMenu" aria-label="Mobile Navigation" class="hidden md:hidden bg-obsidian/95 backdrop-blur-md border-b border-gold/20 px-6 py-6 flex flex-col items-start space-y-4 text-xs uppercase tracking-[0.25em]">
+      <a href="#home" class="nav-keyword active py-1 text-ivory">Home</a>
+      <a href="#stories" class="nav-keyword py-1 text-ivory">Stories</a>
+      <a href="#films" class="nav-keyword py-1 text-ivory">Films</a>
+      <a href="#faq" class="nav-keyword py-1 text-ivory">FAQ</a>
+      <a href="about.html" class="nav-keyword py-1 text-ivory">About Us</a>
+      <a href="contact.html" class="btn-gold-sheen inline-block mt-2 px-5 py-2.5 border border-gold text-gold">Book Date</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative w-full aspect-[1024/821] md:aspect-auto md:min-h-screen overflow-hidden flex items-end pb-3 sm:pb-10 md:pb-24">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="assets/images/hero-featured.jpg"
+          alt="The Ramaya Films Featured Wedding Portrait"
+          class="w-full h-full object-cover object-center md:object-[center_40%] md:animate-kenburns"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 md:via-obsidian/35 to-black/35 md:to-black/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/70 via-obsidian/15 md:via-transparent to-obsidian/30"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-16 md:pt-32">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-4">
+            <span class="h-[1px] w-5 sm:w-10 bg-gold shrink-0"></span>
+            <p class="text-[8px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.35em] text-goldLight font-medium">Luxury Wedding Photography &amp; Cinematography</p>
+          </div>
+          <h1 class="font-serif text-[1.25rem] sm:text-5xl md:text-7xl font-normal leading-[1.08] text-ivory drop-shadow-lg">
+            The moments pass, <span class="italic gold-gradient-text">the memories stay</span>
+          </h1>
+          <p class="mt-1 sm:mt-4 text-[10px] sm:text-sm md:text-base text-ivory/90 font-light leading-[1.3] sm:leading-relaxed max-w-sm sm:max-w-xl drop-shadow">
+            From intimate mountain vows to royal palace celebrations, The Ramaya Films crafts soulful photographs and heirloom cinema that preserve every fleeting emotion.
+          </p>
+          <div class="mt-2 sm:mt-7 flex flex-wrap items-center gap-4">
+            <a
+              href="contact.html"
+              class="btn-gold-sheen px-4 py-1.5 sm:px-8 sm:py-3.5 bg-gold text-obsidian text-[9px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] font-semibold hover:bg-goldLight inline-flex items-center gap-3 shadow-lg shadow-gold/20"
+            >
+              Get in Touch
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories Section (Cards rendered from js/data.js) -->
+    <section id="stories" class="py-24 md:py-32 bg-obsidian relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.35em] text-gold mb-3">Curated Chronicles</p>
+            <h2 class="font-serif text-4xl md:text-5xl text-ivory">Wedding <span class="italic text-goldLight">Stories</span></h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2 md:gap-3" id="storyFilters">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 text-xs uppercase tracking-[0.2em] border border-white/15 text-ivory/75 hover:border-gold hover:text-gold transition-all">All Stories</button>
+            <button type="button" data-filter="wedding" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.2em] border border-white/15 text-ivory/75 hover:border-gold hover:text-gold transition-all">Weddings</button>
+            <button type="button" data-filter="prewedding" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.2em] border border-white/15 text-ivory/75 hover:border-gold hover:text-gold transition-all">Pre-Wedding</button>
+            <button type="button" data-filter="candid" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.2em] border border-white/15 text-ivory/75 hover:border-gold hover:text-gold transition-all">Candid</button>
+            <button type="button" data-filter="traditions" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.2em] border border-white/15 text-ivory/75 hover:border-gold hover:text-gold transition-all">Traditions</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="storiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Films Section (Cards rendered from js/data.js) -->
+    <section id="films" class="py-24 md:py-32 bg-charcoal border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <p class="text-xs uppercase tracking-[0.35em] text-gold mb-3">Motion &amp; Emotion</p>
+          <h2 class="font-serif text-4xl md:text-5xl text-ivory">Signature Wedding <span class="italic text-goldLight">Films</span></h2>
+          <p class="mt-4 text-sm text-ivory/70 font-light">Shot on cinema-grade full-frame sensors with custom color grading, licensed acoustic scores, and narrative sound design.</p>
+        </div>
+
+        <div id="featuredFilmContainer"></div>
+        <div id="filmsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (Items rendered from js/data.js) -->
+    <section id="faq" class="py-24 md:py-32 bg-obsidian border-b border-white/5">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-14">
+          <p class="text-xs uppercase tracking-[0.35em] text-gold mb-3">Common Questions</p>
+          <h2 class="font-serif text-4xl md:text-5xl text-ivory">Frequently Asked <span class="italic text-goldLight">Questions</span></h2>
+        </div>
+
+        <div id="faqList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 md:py-32 bg-obsidian">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-5">
+            <div class="bg-charcoal p-4 border gold-border shadow-2xl">
+              <div class="aspect-[4/5] overflow-hidden">
+                <img
+                  src="assets/images/ankush-kamboj.jpg"
+                  alt="Ankush Kamboj — The Ramaya Films"
+                  class="w-full h-full object-cover object-[center_40%]"
+                />
+              </div>
+              <div class="pt-4 pb-2 px-2 flex items-center justify-between gap-4 border-t border-white/10 mt-4">
+                <div>
+                  <p class="font-serif text-xl text-ivory">Ankush Kamboj</p>
+                  <p class="text-[10px] uppercase tracking-[0.25em] text-gold mt-0.5">Cinematographer &amp; Photographer</p>
+                </div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-ivory/60">8+ Years</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <h2 class="text-xs uppercase tracking-[0.35em] text-gold font-medium">About Us</h2>
+            <p class="text-sm md:text-base text-ivory/80 font-light leading-relaxed">
+              Hi, I&rsquo;m <strong class="text-ivory font-medium">Ankush Kamboj</strong>&mdash;a cinematic videographer and photographer with over 8 years of experience capturing love, emotion, and real human stories through my lens.
+            </p>
+            <p class="text-sm md:text-base text-ivory/75 font-light leading-relaxed">
+              Over the past eight years, I&rsquo;ve had the privilege of documenting 300+ weddings, 500+ pre-wedding shoots, and 200+ maternity sessions. For me, every frame is more than just a picture or a video clip&mdash;it&rsquo;s the quiet glance before the vows, the unscripted laughter during a pre-wedding walk, and the pure anticipation of welcoming a new life.
+            </p>
+            <p class="text-sm md:text-base text-ivory/75 font-light leading-relaxed">
+              From the royal backdrops of Delhi and the coastal charm of Mumbai to the serene mountains of Rishikesh, Manali, and Jammu, and the lush landscapes of Kerala, my work has taken me across India to tell stories wherever love leads. Whether it&rsquo;s an intimate celebration or a grand destination wedding, my goal remains the same: to craft authentic, soulful visuals you will relive for generations.
+            </p>
+
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
+              <div>
+                <span class="font-serif text-3xl md:text-4xl gold-gradient-text font-semibold">300+</span>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-ivory/60 mt-1">Weddings</p>
+              </div>
+              <div>
+                <span class="font-serif text-3xl md:text-4xl gold-gradient-text font-semibold">500+</span>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-ivory/60 mt-1">Pre-Weddings</p>
+              </div>
+              <div>
+                <span class="font-serif text-3xl md:text-4xl gold-gradient-text font-semibold">200+</span>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-ivory/60 mt-1">Maternity Shoots</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enquiry Form Section -->
+    <section id="enquire" class="py-24 md:py-32 bg-charcoal/50 border-t border-white/5">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <p class="text-xs uppercase tracking-[0.35em] text-gold mb-3">Reserve Your Dates</p>
+          <h2 class="font-serif text-4xl md:text-5xl text-ivory">Begin Your Story <span class="italic text-goldLight">With Us</span></h2>
+          <p class="mt-4 text-sm text-ivory/70 font-light">Share your dates, venue, and celebration details &mdash; our creative director will connect with you within 24 hours.</p>
+        </div>
+
+        <div class="bg-charcoal p-8 md:p-12 border gold-border shadow-2xl">
+          <form id="inquiryForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="fullName" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Name</label>
+                <input id="fullName" name="fullName" type="text" required placeholder="Enter your name" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none" />
+              </div>
+              <div>
+                <label for="phone" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Phone / WhatsApp</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="10"
+                  pattern="[0-9]{10}"
+                  title="Please enter a 10-digit phone number"
+                  required
+                  placeholder="Enter phone number"
+                  class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="relative">
+                <label for="eventDate" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Event Date</label>
+                <div class="relative">
+                  <input
+                    id="eventDate"
+                    name="eventDate"
+                    type="text"
+                    required
+                    autocomplete="off"
+                    placeholder="DD / MM / YYYY"
+                    class="w-full bg-obsidian border border-white/15 pl-4 pr-11 py-3 text-sm text-ivory focus:border-gold focus:outline-none"
+                  />
+                  <button
+                    id="eventDateBtn"
+                    type="button"
+                    aria-label="Open calendar"
+                    aria-expanded="false"
+                    aria-controls="eventDatePicker"
+                    class="absolute inset-y-0 right-0 px-3 flex items-center text-gold/80 hover:text-goldLight focus:outline-none"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </button>
+                </div>
+                <div
+                  id="eventDatePicker"
+                  role="dialog"
+                  aria-label="Choose event date"
+                  class="hidden absolute z-40 left-0 right-0 sm:w-80 mt-1 bg-obsidian border border-gold/40 p-4 shadow-2xl"
+                ></div>
+              </div>
+              <div class="relative">
+                <label for="location" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Location / Venue</label>
+                <input
+                  id="location"
+                  name="location"
+                  type="text"
+                  required
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="locationSuggestions"
+                  aria-expanded="false"
+                  placeholder="Start typing city or venue..."
+                  class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"
+                />
+                <ul
+                  id="locationSuggestions"
+                  role="listbox"
+                  aria-label="Location suggestions"
+                  class="hidden absolute z-40 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-obsidian border border-gold/40 shadow-2xl divide-y divide-white/5"
+                ></ul>
+              </div>
+            </div>
+            <div>
+              <label for="details" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Tell Us About Your Celebration</label>
+              <textarea id="details" name="details" rows="4" placeholder="Share your wedding events, rituals, or vision..." class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="btn-gold-sheen w-full py-4 bg-gold text-obsidian text-xs uppercase tracking-[0.25em] font-semibold hover:bg-goldLight">
+              Send Inquiry
+            </button>
+            <p id="formSuccess" class="hidden text-center text-xs text-goldLight tracking-wider pt-2" role="status">
+              Thank you! Our creative director will connect with you within 24 hours.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black py-16 border-t border-gold/20 text-center">
+    <div class="max-w-4xl mx-auto px-6 flex flex-col items-center">
+      <div class="flex flex-col items-center">
+        <img
+          src="assets/images/ramaya-emblem.png"
+          alt="The Ramaya Films Emblem"
+          class="w-36 md:w-44 h-auto object-contain drop-shadow-[0_4px_18px_rgba(212,175,55,0.25)]"
+        />
+        <span class="font-display text-xs md:text-sm tracking-[0.65em] gold-gradient-text uppercase mt-3 mb-1.5 pl-[0.65em]">THE</span>
+        <img
+          src="assets/images/ramaya-wordmark.png"
+          alt="The Ramaya Films — Wedding Photography &amp; Cinematography"
+          class="w-64 md:w-80 h-auto object-contain drop-shadow-[0_4px_18px_rgba(212,175,55,0.22)]"
+        />
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 md:gap-8 mt-8 text-xs uppercase tracking-[0.2em] text-ivory/60">
+        <a href="#home" class="nav-keyword">Home</a>
+        <a href="#stories" class="nav-keyword">Stories</a>
+        <a href="#films" class="nav-keyword">Films</a>
+        <a href="#faq" class="nav-keyword">FAQ</a>
+        <a href="about.html" class="nav-keyword">About Us</a>
+        <a href="contact.html" class="nav-keyword">Book Date</a>
+      </div>
+      <p class="mt-8 text-[11px] text-ivory/40 tracking-wider">&copy; 2026 The Ramaya Films. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <button id="closeLightboxBtn" type="button" class="absolute top-6 right-6 text-ivory hover:text-gold text-3xl leading-none" aria-label="Close image preview">&times;</button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lightboxImg" src="" alt="" class="max-h-[80vh] mx-auto border gold-border object-contain" />
+      <p id="lightboxCaption" class="font-serif text-2xl text-ivory mt-4"></p>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="videoCaption">
+    <button id="closeVideoBtn" type="button" class="absolute top-6 right-6 text-ivory hover:text-gold text-3xl leading-none" aria-label="Close video player">&times;</button>
+    <div class="max-w-4xl w-full">
+      <video id="cinemaPlayer" controls class="w-full aspect-video border gold-border bg-black"></video>
+      <p id="videoCaption" class="font-serif text-2xl text-ivory mt-4 text-center"></p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
