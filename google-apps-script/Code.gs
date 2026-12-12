@@ -27,6 +27,9 @@ function getTargetSheet_() {
     var propId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
     if (propId) ss = SpreadsheetApp.openById(propId);
   }
+  if (!ss) {
+    throw new Error('Open this script from Extensions -> Apps Script inside your Google Sheet.');
+  }
   var sheet = ss.getSheets()[0];
 
   if (sheet.getLastRow() === 0) {

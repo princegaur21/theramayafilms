@@ -241,6 +241,18 @@
               mode: 'no-cors',
               body: payload
             });
+          } else if (
+            window.location.protocol.startsWith('http') &&
+            window.location.hostname !== 'localhost' &&
+            window.location.hostname !== '127.0.0.1'
+          ) {
+            const res = await fetch('/api/inquiry', {
+              method: 'POST',
+              body: payload
+            });
+            if (!res.ok) {
+              throw new Error('Inquiry endpoint unavailable');
+            }
           }
 
           lastSubmittedAt = Date.now();
