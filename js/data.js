@@ -38,11 +38,6 @@ window.RAMAYA_DATA = {
     }
   ],
 
-  // Add your featured film object and film items here when ready
-  featuredFilm: null,
-
-  films: [],
-
   faqs: [
     {
       question: 'How far in advance should we book The Ramaya Films?',
@@ -98,9 +93,7 @@ window.RAMAYA_DATA = {
   ],
 
   googleSheetConfig: {
-    sheetId: '1WzrY1ug6ZDV6TzWmRDj7A_J3Yz_F5-9MjcByBA2UZPQ',
-    sheetUrl: 'https://docs.google.com/spreadsheets/d/1WzrY1ug6ZDV6TzWmRDj7A_J3Yz_F5-9MjcByBA2UZPQ/edit?gid=0#gid=0',
-    // Paste your deployed Google Apps Script Web App URL below:
+    // Paste your deployed Google Apps Script Web App URL below (keep your Sheet ID private inside Code.gs):
     webAppUrl: ''
   }
 };

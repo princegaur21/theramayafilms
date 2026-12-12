@@ -10,33 +10,14 @@
   const mobileMenu = document.getElementById('mobileMenu');
   const storiesGrid = document.getElementById('storiesGrid');
   const storyFilters = document.getElementById('storyFilters');
-  const featuredFilmContainer = document.getElementById('featuredFilmContainer');
-  const filmsGrid = document.getElementById('filmsGrid');
   const faqList = document.getElementById('faqList');
 
   const lightboxModal = document.getElementById('lightboxModal');
   const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxCaption = document.getElementById('lightboxCaption');
   const closeLightboxBtn = document.getElementById('closeLightboxBtn');
-
-  const videoModal = document.getElementById('videoModal');
-  const cinemaPlayer = document.getElementById('cinemaPlayer');
-  const videoCaption = document.getElementById('videoCaption');
-  const closeVideoBtn = document.getElementById('closeVideoBtn');
 
   const inquiryForm = document.getElementById('inquiryForm');
   const formSuccess = document.getElementById('formSuccess');
-
-  /** Create a reusable play icon SVG element. */
-  function createPlayIcon(sizeClass) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', `${sizeClass} fill-current`);
-    svg.setAttribute('viewBox', '0 0 24 24');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', 'M8 5v14l11-7z');
-    svg.appendChild(path);
-    return svg;
-  }
 
   /** Render the Wedding Stories grid from RAMAYA_DATA.stories. */
   function renderStories(stories) {
@@ -63,81 +44,6 @@
       card.addEventListener('click', () => openLightbox(story.image, img.alt));
       storiesGrid.appendChild(card);
     });
-  }
-
-  /** Render the Featured Film banner and 3-column Film grid. */
-  function renderFilms(featured, films) {
-    if (featuredFilmContainer) featuredFilmContainer.innerHTML = '';
-    if (filmsGrid) filmsGrid.innerHTML = '';
-
-    if (featuredFilmContainer && featured) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'relative aspect-video w-full overflow-hidden border gold-border group cursor-pointer mb-12';
-
-      const img = document.createElement('img');
-      img.src = featured.poster;
-      img.alt = featured.title;
-      img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-700';
-
-      const overlay = document.createElement('div');
-      overlay.className = 'absolute inset-0 bg-black/45 group-hover:bg-black/35 transition-colors flex flex-col items-center justify-center text-center p-6';
-
-      const playBtn = document.createElement('div');
-      playBtn.className = 'w-20 h-20 rounded-full border border-gold bg-obsidian/70 backdrop-blur-sm flex items-center justify-center text-gold group-hover:scale-110 group-hover:bg-gold group-hover:text-obsidian transition-all duration-300';
-      playBtn.appendChild(createPlayIcon('w-8 h-8 ml-1'));
-
-      const badge = document.createElement('span');
-      badge.className = 'mt-5 text-[11px] uppercase tracking-[0.35em] text-goldLight';
-      badge.textContent = featured.badge;
-
-      const title = document.createElement('h3');
-      title.className = 'font-serif text-3xl md:text-5xl text-ivory mt-2';
-      title.textContent = featured.title;
-
-      overlay.append(playBtn, badge, title);
-      wrapper.append(img, overlay);
-      wrapper.addEventListener('click', () => openVideoModal(featured.modalTitle, featured.videoUrl));
-      featuredFilmContainer.appendChild(wrapper);
-    }
-
-    if (filmsGrid && Array.isArray(films)) {
-      filmsGrid.innerHTML = '';
-      films.forEach((film) => {
-        const item = document.createElement('div');
-        item.className = 'group cursor-pointer';
-
-        const frame = document.createElement('div');
-        frame.className = 'relative aspect-video overflow-hidden border border-white/10';
-
-        const img = document.createElement('img');
-        img.src = film.poster;
-        img.alt = film.title;
-        img.loading = 'lazy';
-        img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
-
-        const overlay = document.createElement('div');
-        overlay.className = 'absolute inset-0 bg-black/40 flex items-center justify-center';
-
-        const playCircle = document.createElement('span');
-        playCircle.className = 'w-12 h-12 rounded-full border border-gold/80 bg-black/60 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian transition-all';
-        playCircle.appendChild(createPlayIcon('w-5 h-5 ml-0.5'));
-
-        overlay.appendChild(playCircle);
-        frame.append(img, overlay);
-
-        const title = document.createElement('h4');
-        title.className = 'font-serif text-2xl text-ivory mt-4 group-hover:text-gold transition-colors';
-        title.textContent = film.title;
-
-        const subtitle = document.createElement('p');
-        subtitle.className = 'text-xs uppercase tracking-[0.2em] text-ivory/60 mt-1';
-        subtitle.textContent = film.subtitle;
-
-        item.append(frame, title, subtitle);
-        item.addEventListener('click', () => openVideoModal(film.modalTitle, film.videoUrl));
-        filmsGrid.appendChild(item);
-      });
-    }
   }
 
   /** Render FAQ accordion items from RAMAYA_DATA.faqs. */
@@ -206,11 +112,9 @@
   }
 
   function openLightbox(src, altText) {
-    if (!lightboxModal || !lightboxImg || !lightboxCaption) return;
+    if (!lightboxModal || !lightboxImg) return;
     lightboxImg.src = src;
     lightboxImg.alt = altText || '';
-    lightboxCaption.textContent = '';
-    lightboxCaption.classList.add('hidden');
     lightboxModal.classList.remove('hidden');
   }
 
@@ -218,22 +122,6 @@
     if (!lightboxModal || !lightboxImg) return;
     lightboxModal.classList.add('hidden');
     lightboxImg.src = '';
-  }
-
-  function openVideoModal(title, src) {
-    if (!videoModal || !cinemaPlayer || !videoCaption) return;
-    cinemaPlayer.src = src;
-    videoCaption.textContent = title;
-    videoModal.classList.remove('hidden');
-    cinemaPlayer.play().catch(() => {});
-  }
-
-  function closeVideoModal() {
-    if (!videoModal || !cinemaPlayer) return;
-    cinemaPlayer.pause();
-    cinemaPlayer.removeAttribute('src');
-    cinemaPlayer.load();
-    videoModal.classList.add('hidden');
   }
 
   /** Toggle navbar background solidity and active section keyword on scroll. */
@@ -266,7 +154,6 @@
 
   function init() {
     renderStories(data.stories);
-    renderFilms(data.featuredFilm, data.films);
     renderFaqs(data.faqs);
     setupFilters();
     handleNavbarScroll();
@@ -288,7 +175,6 @@
     }
 
     if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
-    if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeVideoModal);
 
     if (lightboxModal) {
       lightboxModal.addEventListener('click', (e) => {
@@ -296,16 +182,10 @@
       });
     }
 
-    if (videoModal) {
-      videoModal.addEventListener('click', (e) => {
-        if (e.target === videoModal) closeVideoModal();
-      });
-    }
-
     document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      if (lightboxModal && !lightboxModal.classList.contains('hidden')) closeLightbox();
-      if (videoModal && !videoModal.classList.contains('hidden')) closeVideoModal();
+      if (e.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
     });
 
     setupPhoneValidation();
@@ -315,19 +195,36 @@
     if (inquiryForm && formSuccess) {
       const submitBtn = inquiryForm.querySelector('button[type="submit"]');
       const defaultSuccessText = formSuccess.textContent.trim();
+      const COOLDOWN_MS = 30000;
+      let lastSubmittedAt = 0;
 
       inquiryForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
+        const formData = new FormData(inquiryForm);
+        const honeypot = String(formData.get('company') || '').trim();
+        if (honeypot) {
+          formSuccess.classList.remove('hidden');
+          inquiryForm.reset();
+          return;
+        }
+
+        const now = Date.now();
+        if (now - lastSubmittedAt < COOLDOWN_MS) {
+          formSuccess.textContent = 'Your inquiry was already received. Please wait a moment before sending another.';
+          formSuccess.classList.remove('hidden');
+          return;
+        }
+
         const sheetCfg = data.googleSheetConfig || {};
         const webAppUrl = (sheetCfg.webAppUrl || '').trim();
-        const formData = new FormData(inquiryForm);
         const payload = new URLSearchParams({
           fullName: String(formData.get('fullName') || '').trim(),
           phone: String(formData.get('phone') || '').trim(),
           eventDate: String(formData.get('eventDate') || '').trim(),
           location: String(formData.get('location') || '').trim(),
-          details: String(formData.get('details') || '').trim()
+          details: String(formData.get('details') || '').trim(),
+          company: honeypot
         });
 
         if (submitBtn) {
@@ -346,6 +243,7 @@
             });
           }
 
+          lastSubmittedAt = Date.now();
           formSuccess.classList.remove('hidden');
           inquiryForm.reset();
           const suggestionsEl = document.getElementById('locationSuggestions');
@@ -642,7 +540,7 @@
         const li = document.createElement('li');
         li.role = 'option';
         li.setAttribute('aria-selected', 'false');
-        li.className = 'px-4 py-2.5 text-sm text-ivory/90 hover:bg-charcoal hover:text-goldLight cursor-pointer transition-colors flex items-center justify-between gap-3';
+        li.className = 'px-4 py-2.5 text-sm text-ivory/90 hover:bg-charcoal hover:text-goldLight cursor-pointer transition-colors';
         li.textContent = label;
         li.addEventListener('mousedown', (e) => {
           e.preventDefault();

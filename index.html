@@ -220,10 +220,15 @@
 
         <div class="bg-charcoal p-8 md:p-12 border gold-border shadow-2xl">
           <form id="inquiryForm" class="space-y-5">
+            <!-- Honeypot field for bot filtering (must remain empty for real users) -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;overflow:hidden;pointer-events:none;">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label for="fullName" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Name</label>
-                <input id="fullName" name="fullName" type="text" required placeholder="Enter your name" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none" />
+                <input id="fullName" name="fullName" type="text" minlength="2" maxlength="100" required placeholder="Enter your name" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none" />
               </div>
               <div>
                 <label for="phone" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Phone / WhatsApp</label>
@@ -249,6 +254,7 @@
                     id="eventDate"
                     name="eventDate"
                     type="text"
+                    maxlength="40"
                     required
                     autocomplete="off"
                     placeholder="DD / MM / YYYY"
@@ -280,6 +286,8 @@
                   id="location"
                   name="location"
                   type="text"
+                  minlength="2"
+                  maxlength="150"
                   required
                   autocomplete="off"
                   aria-autocomplete="list"
@@ -298,7 +306,7 @@
             </div>
             <div>
               <label for="details" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Tell Us About Your Celebration</label>
-              <textarea id="details" name="details" rows="4" placeholder="Share your wedding events, rituals, or vision..." class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"></textarea>
+              <textarea id="details" name="details" rows="4" maxlength="1000" placeholder="Share your wedding events, rituals, or vision..." class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"></textarea>
             </div>
             <button type="submit" class="btn-gold-sheen w-full py-4 bg-gold text-obsidian text-xs uppercase tracking-[0.25em] font-semibold hover:bg-goldLight">
               Send Inquiry
@@ -342,20 +350,10 @@
   </footer>
 
   <!-- Lightbox Modal -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image preview">
     <button id="closeLightboxBtn" type="button" class="absolute top-6 right-6 text-ivory hover:text-gold text-3xl leading-none" aria-label="Close image preview">&times;</button>
     <div class="max-w-4xl w-full text-center">
       <img id="lightboxImg" src="" alt="" class="max-h-[80vh] mx-auto border gold-border object-contain" />
-      <p id="lightboxCaption" class="font-serif text-2xl text-ivory mt-4"></p>
-    </div>
-  </div>
-
-  <!-- Video Modal -->
-  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="videoCaption">
-    <button id="closeVideoBtn" type="button" class="absolute top-6 right-6 text-ivory hover:text-gold text-3xl leading-none" aria-label="Close video player">&times;</button>
-    <div class="max-w-4xl w-full">
-      <video id="cinemaPlayer" controls class="w-full aspect-video border gold-border bg-black"></video>
-      <p id="videoCaption" class="font-serif text-2xl text-ivory mt-4 text-center"></p>
     </div>
   </div>
 

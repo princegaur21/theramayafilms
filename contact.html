@@ -78,10 +78,15 @@
           <p class="text-xs uppercase tracking-[0.3em] text-gold mb-2">Reserve Your Dates</p>
           <h1 class="font-serif text-3xl md:text-4xl text-ivory mb-6">Begin Your Story <span class="italic text-goldLight">With Us</span></h1>
           <form id="inquiryForm" class="space-y-5">
+            <!-- Honeypot field for bot filtering (must remain empty for real users) -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;overflow:hidden;pointer-events:none;">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label for="fullName" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Name</label>
-                <input id="fullName" name="fullName" type="text" required placeholder="Enter your name" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none" />
+                <input id="fullName" name="fullName" type="text" minlength="2" maxlength="100" required placeholder="Enter your name" class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none" />
               </div>
               <div>
                 <label for="phone" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Phone / WhatsApp</label>
@@ -107,6 +112,7 @@
                     id="eventDate"
                     name="eventDate"
                     type="text"
+                    maxlength="40"
                     required
                     autocomplete="off"
                     placeholder="DD / MM / YYYY"
@@ -138,6 +144,8 @@
                   id="location"
                   name="location"
                   type="text"
+                  minlength="2"
+                  maxlength="150"
                   required
                   autocomplete="off"
                   aria-autocomplete="list"
@@ -156,7 +164,7 @@
             </div>
             <div>
               <label for="details" class="block text-[11px] uppercase tracking-[0.2em] text-ivory/70 mb-2">Tell Us About Your Celebration</label>
-              <textarea id="details" name="details" rows="4" placeholder="Share your wedding events, rituals, or vision..." class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"></textarea>
+              <textarea id="details" name="details" rows="4" maxlength="1000" placeholder="Share your wedding events, rituals, or vision..." class="w-full bg-obsidian border border-white/15 px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"></textarea>
             </div>
             <button type="submit" class="btn-gold-sheen w-full py-4 bg-gold text-obsidian text-xs uppercase tracking-[0.25em] font-semibold hover:bg-goldLight">
               Send Inquiry
