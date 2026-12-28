@@ -7,14 +7,9 @@
 window.RAMAYA_DATA = {
   stories: [
     {
-      category: 'prewedding',
-      alt: 'The Ramaya Films Wedding Story 1',
-      image: 'assets/images/story-1.jpg'
-    },
-    {
       category: 'wedding',
-      alt: 'The Ramaya Films Wedding Story 2',
-      image: 'assets/images/story-2.jpg'
+      alt: 'The Ramaya Films Wedding Story 7',
+      image: 'assets/images/story-7.jpg'
     },
     {
       category: 'candid',
@@ -23,8 +18,38 @@ window.RAMAYA_DATA = {
     },
     {
       category: 'traditions',
+      alt: 'The Ramaya Films Wedding Story 10',
+      image: 'assets/images/story-10.jpg'
+    },
+    {
+      category: 'traditions',
       alt: 'The Ramaya Films Wedding Story 4',
       image: 'assets/images/story-4.jpg'
+    },
+    {
+      category: 'prewedding',
+      alt: 'The Ramaya Films Wedding Story 12',
+      image: 'assets/images/story-12.jpg'
+    },
+    {
+      category: 'prewedding',
+      alt: 'The Ramaya Films Wedding Story 1',
+      image: 'assets/images/story-1.jpg'
+    },
+    {
+      category: 'traditions',
+      alt: 'The Ramaya Films Wedding Story 15',
+      image: 'assets/images/story-15.jpg'
+    },
+    {
+      category: 'candid',
+      alt: 'The Ramaya Films Wedding Story 6',
+      image: 'assets/images/story-6.jpg'
+    },
+    {
+      category: 'candid',
+      alt: 'The Ramaya Films Wedding Story 9',
+      image: 'assets/images/story-9.jpg'
     },
     {
       category: 'wedding',
@@ -32,9 +57,29 @@ window.RAMAYA_DATA = {
       image: 'assets/images/story-5.jpg'
     },
     {
+      category: 'wedding',
+      alt: 'The Ramaya Films Wedding Story 11',
+      image: 'assets/images/story-11.jpg'
+    },
+    {
       category: 'candid',
-      alt: 'The Ramaya Films Wedding Story 6',
-      image: 'assets/images/story-6.jpg'
+      alt: 'The Ramaya Films Wedding Story 8',
+      image: 'assets/images/story-8.jpg'
+    },
+    {
+      category: 'wedding',
+      alt: 'The Ramaya Films Wedding Story 2',
+      image: 'assets/images/story-2.jpg'
+    },
+    {
+      category: 'traditions',
+      alt: 'The Ramaya Films Wedding Story 13',
+      image: 'assets/images/story-13.jpg'
+    },
+    {
+      category: 'wedding',
+      alt: 'The Ramaya Films Wedding Story 14',
+      image: 'assets/images/story-14.jpg'
     }
   ],
 
